@@ -6,46 +6,45 @@ struct No {
     struct No* prox;
 };
 
-struct Pilha {
-    struct No* topo;
-};
+struct No* topo = NULL;
 
-void adiciona(struct Pilha* pilha, int dado) {
-    struct No* novo = (struct No*) malloc(sizeof(struct No));
+void push(int dado) {
+    struct No* novo = malloc(sizeof(struct No));
     novo->dado = dado;
-    novo->prox = pilha->topo;
-    pilha->topo = novo;
+    novo->prox = topo;
+    topo = novo;
 }
 
-int remover(struct Pilha* pilha, int* dado) {
-    if (pilha->topo == NULL) return 0;
-    struct No* temp = pilha->topo;
-    *dado = temp->dado;
-    pilha->topo = temp->prox;
-    free(temp);
+int pop(int* dado) {
+    if (topo == NULL) return 0;
+    struct No* t = topo;
+    *dado = t->dado;
+    topo = t->prox;
+    free(t);
     return 1;
 }
 
-void mostrar(struct Pilha* pilha) {
-    for (struct No* pi = pilha->topo; pi != NULL; pi = pi->prox) {
-        printf("%d ", pi->dado);
-    }
+void exibir() {
+    for (struct No* i = topo; i != NULL; i = i->prox)
+        printf("%d ", i->dado);
     printf("\n");
 }
 
 int main() {
-    struct Pilha pilha = { NULL };
-    int val;
+    int v;
 
-    adiciona(&pilha, 10);
-    adiciona(&pilha, 20);
-    mostrar(&pilha);
+    if (!pop(&v)) printf("Vazia\n");
 
-    if (remover(&pilha, &val)) printf("Removido: %d\n", val);
-    mostrar(&pilha);
+    push(1);
+    exibir();
+    pop(&v);
 
-    remover(&pilha, &val);
-    if (!remover(&pilha, &val)) printf("Pilha vazia!\n");
+    push(1);
+    push(2);
+    push(3);
+    exibir();
+    pop(&v);
+    exibir();
 
     return 0;
 }
